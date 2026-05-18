@@ -1,0 +1,97 @@
+
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function FinanceGame() {
+  const [step, setStep] = useState(0);
+  const [score, setScore] = useState(0);
+
+  const questions = [
+    {
+      title: "🛟 ด่าน 1: เอาชีวิตรอด",
+      question: "คุณมีเงินสำรองกี่เดือน?",
+      options: [
+        { text: "น้อยกว่า 3 เดือน", score: 1 },
+        { text: "3 - 6 เดือน", score: 3 },
+        { text: "มากกว่า 6 เดือน", score: 5 }
+      ]
+    },
+    {
+      title: "💰 ด่าน 2: การออม",
+      question: "คุณออมเงินกี่ % ของรายได้?",
+      options: [
+        { text: "ต่ำกว่า 10%", score: 1 },
+        { text: "10% - 20%", score: 3 },
+        { text: "มากกว่า 20%", score: 5 }
+      ]
+    },
+    {
+      title: "📉 ด่าน 3: ภาระหนี้",
+      question: "คุณจ่ายหนี้กี่ % ของรายได้?",
+      options: [
+        { text: "มากกว่า 50%", score: 1 },
+        { text: "35% - 50%", score: 3 },
+        { text: "ต่ำกว่า 35%", score: 5 }
+      ]
+    },
+    {
+      title: "🏆 ด่าน 4: ความมั่งคั่ง",
+      question: "คุณรู้สึกว่าความมั่งคั่งของคุณอยู่ระดับไหน?",
+      options: [
+        { text: "ต่ำกว่ามาตรฐาน", score: 1 },
+        { text: "ใกล้มาตรฐาน", score: 3 },
+        { text: "สูงกว่ามาตรฐาน", score: 5 }
+      ]
+    }
+  ];
+
+  const handleAnswer = (value) => {
+    setScore(score + value);
+    setStep(step + 1);
+  };
+
+  const getResult = () => {
+    if (score >= 16) return "🌟 คุณคือ Financial Master!";
+    if (score >= 10) return "👍 สถานการณ์โอเค แต่ยังพัฒนาได้";
+    return "⚠️ ถึงเวลาปรับแผนการเงินแบบจริงจัง";
+  };
+
+  return (
+    <div className="p-6 max-w-xl mx-auto">
+      <Card className="rounded-2xl shadow-xl">
+        <CardContent className="p-6 text-center">
+          {step < questions.length ? (
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <h2 className="text-xl font-bold mb-4">
+                {questions[step].title}
+              </h2>
+              <p className="mb-6">{questions[step].question}</p>
+
+              <div className="grid gap-3">
+                {questions[step].options.map((opt, i) => (
+                  <Button key={i} onClick={() => handleAnswer(opt.score)}>
+                    {opt.text}
+                  </Button>
+                ))}
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              <h2 className="text-2xl font-bold mb-4">ผลลัพธ์ของคุณ</h2>
+              <p className="text-lg">{getResult()}</p>
+              <Button className="mt-6" onClick={() => { setStep(0); setScore(0); }}>
+                เล่นใหม่
+              </Button>
+            </motion.div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
